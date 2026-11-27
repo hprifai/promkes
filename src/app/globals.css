@@ -1,49 +1,316 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@import "tailwindcss";
+
+/* =====================================================
+1. DESIGN TOKENS - TAILWIND CSS V4
+===================================================== */
+
+@theme inline {
+  --font-heading: var(--font-plus-jakarta);
+  --font-body: var(--font-inter);
+
+  /* Brand colors */
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-primary-dark: var(--primary-dark);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-light: var(--secondary-light);
+  --color-secondary-dark: var(--secondary-dark);
+
+  /* Surface */
+  --color-surface: var(--surface);
+  --color-surface-white: var(--surface-white);
+  --color-surface-muted: var(--surface-muted);
+
+  /* Text */
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-light: var(--text-light);
+
+  /* Border */
+  --color-border: var(--border);
+
+  /* Status */
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+
+  /* Typography */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.125rem;
+  --text-4xl: 2.625rem;
+  --text-5xl: 3.25rem;
+
+  --text-xs--line-height: 1.5;
+  --text-sm--line-height: 1.6;
+  --text-base--line-height: 1.75;
+  --text-lg--line-height: 1.7;
+  --text-xl--line-height: 1.5;
+  --text-2xl--line-height: 1.4;
+  --text-3xl--line-height: 1.3;
+  --text-4xl--line-height: 1.2;
+  --text-5xl--line-height: 1.15;
+
+  /* Shadows */
+  --shadow-soft: 0 4px 20px rgba(15, 118, 110, 0.06);
+  --shadow-card: 0 8px 30px rgba(15, 23, 42, 0.07);
+  --shadow-elevated: 0 16px 40px rgba(15, 23, 42, 0.10);
+
+  /* Radius */
+  --radius-card: 1rem;
+  --radius-button: 0.75rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* =====================================================
+2. DEFAULT THEME - TEAL
+===================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Brand */
+  --primary: #0F766E;
+  --primary-light: #14B8A6;
+  --primary-dark: #134E4A;
+
+  --secondary: #CCFBF1;
+  --secondary-light: #F0FDFA;
+  --secondary-dark: #99F6E4;
+
+  /* Surface */
+  --surface: #F5FAF9;
+  --surface-white: #FFFFFF;
+  --surface-muted: #F1F5F4;
+
+  /* Text */
+  --text: #172B2A;
+  --text-muted: #526866;
+  --text-light: #718581;
+
+  /* Border */
+  --border: #DCE8E5;
+
+  /* Background */
+  --background: #F5FAF9;
+  --foreground: #172B2A;
+
+  /* Interaction */
+  --focus-ring: #0F766E;
+}
+
+/* =====================================================
+3. EMERALD THEME
+   Aktifkan dengan data-theme="emerald"
+===================================================== */
+
+:root[data-theme="emerald"] {
+  --primary: #047857;
+  --primary-light: #10B981;
+  --primary-dark: #064E3B;
+
+  --secondary: #D1FAE5;
+  --secondary-light: #F0FDF4;
+  --secondary-dark: #A7F3D0;
+
+  --surface: #F6FBF8;
+  --surface-white: #FFFFFF;
+  --surface-muted: #ECF5EF;
+
+  --text: #18352A;
+  --text-muted: #52685D;
+  --text-light: #718579;
+
+  --border: #DCE9DF;
+
+  --background: #F6FBF8;
+  --foreground: #18352A;
+
+  --focus-ring: #047857;
+}
+
+/* =====================================================
+4. CYAN THEME
+   Aktifkan dengan data-theme="cyan"
+===================================================== */
+
+:root[data-theme="cyan"] {
+  --primary: #0E7490;
+  --primary-light: #06B6D4;
+  --primary-dark: #164E63;
+
+  --secondary: #CFFAFE;
+  --secondary-light: #ECFEFF;
+  --secondary-dark: #A5F3FC;
+
+  --surface: #F4FAFC;
+  --surface-white: #FFFFFF;
+  --surface-muted: #EDF5F8;
+
+  --text: #17313D;
+  --text-muted: #526B78;
+  --text-light: #718895;
+
+  --border: #DCE9EE;
+
+  --background: #F4FAFC;
+  --foreground: #17313D;
+
+  --focus-ring: #0E7490;
+}
+
+/* =====================================================
+5. BASE STYLES (DI DALAM @layer base AGAR TIDAK MENIMPA UTILITY)
+===================================================== */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body), sans-serif;
+    font-size: var(--text-base);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin-top: 0;
+    font-family: var(--font-heading), sans-serif;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    color: var(--text-muted);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  strong,
+  b {
+    font-weight: 700;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  input,
+  textarea,
+  select {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background-color: var(--surface-white);
+    color: var(--text);
+    padding: 0.85rem 1rem;
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--text-light);
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 15%, transparent);
   }
 }
 
-html {
-  height: 100%;
-}
+/* =====================================================
+6. SELECTION & SCROLLBAR
+===================================================== */
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+::selection {
+  background-color: var(--secondary);
+  color: var(--primary-dark);
 }
 
 * {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary-light) var(--surface-muted);
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* =====================================================
+7. ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+/* =====================================================
+8. RESPONSIVE TYPOGRAPHY
+===================================================== */
+
+@media (max-width: 640px) {
+  body {
+    font-size: 1rem;
   }
 }
