@@ -99,7 +99,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" data-theme="teal">
+    <html lang="id" data-theme="teal" data-scroll-behavior="smooth">
       <body
         className={`${plusJakarta.variable} ${inter.variable} font-body antialiased`}
       >
