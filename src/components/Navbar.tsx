@@ -15,7 +15,7 @@ const navigation = [
   { label: "Beranda", href: "/" },
   { label: "Edukasi Kesehatan", href: "/edukasi" },
   { label: "Program & Kegiatan", href: "/kegiatan" },
-  { label: "Layanan Promkes", href: "/layanan" },
+  { label: "Layanan Puskesmas", href: "/layanan-puskesmas" },
   { label: "Kontak Darurat", href: "#kontak-darurat" },
 ];
 

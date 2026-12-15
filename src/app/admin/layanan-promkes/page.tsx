@@ -1,4 +1,3 @@
-import { redirect } from "next/navigation";
 import { LogOut, ShieldCheck } from "lucide-react";
 
 import { requireAdmin } from "@/lib/auth";

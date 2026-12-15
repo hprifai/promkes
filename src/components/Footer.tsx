@@ -13,8 +13,8 @@ import {
 const quickLinks = [
   { label: "Beranda", href: "/" },
   { label: "Edukasi Kesehatan", href: "/edukasi" },
-  { label: "Jadwal Posyandu & Kegiatan", href: "/kegiatan" },
-  { label: "Layanan Promkes", href: "/layanan" },
+  { label: "Program & Kegiatan", href: "/kegiatan" },
+  { label: "Layanan Promkes", href: "/layanan-puskesmas" },
 ];
 
 const operationalHours = [
