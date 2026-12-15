@@ -1,34 +1,34 @@
+
 import "server-only";
 
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+
+import { auth } from "@/auth";
+import { prisma } from "@/lib/prisma";
 
 export async function requireAdmin() {
-  const supabase = await createClient();
+  const session = await auth();
 
-  const {
-    data: claimsData,
-    error: claimsError,
-  } = await supabase.auth.getClaims();
-
-  const claims = claimsData?.claims;
-
-  if (claimsError || !claims || typeof claims.sub !== "string") {
+  if (!session?.user?.id) {
     redirect("/admin/login");
   }
 
-  const { data: admin, error } = await supabase
-    .from("admin_users")
-    .select("id, role, is_active")
-    .eq("id", claims.sub)
-    .maybeSingle();
+  const admin = await prisma.adminUser.findUnique({
+    where: {
+      id: session.user.id,
+    },
+    select: {
+      id: true,
+      email: true,
+      role: true,
+      isActive: true,
+    },
+  });
 
-  if (error || !admin || !admin.is_active) {
-    redirect("/admin/login?error=unauthorized");
+  // Pastikan akun masih terdaftar, aktif, dan memiliki hak admin.
+  if (!admin || !admin.isActive || admin.role !== "admin") {
+    redirect("/admin/login");
   }
 
-  return {
-    id: admin.id,
-    role: admin.role,
-  };
+  return admin;
 }

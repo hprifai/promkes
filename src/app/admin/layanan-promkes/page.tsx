@@ -1,9 +1,11 @@
+
+import type { Metadata } from "next";
 import { LogOut, ShieldCheck } from "lucide-react";
 
 import { requireAdmin } from "@/lib/auth";
-import { logoutAdmin } from "@/app/admin/login/actions";
+import { logoutAdmin } from "./actions";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Dashboard Layanan Promkes",
   robots: {
     index: false,
@@ -21,6 +23,7 @@ export default async function AdminLayananPromkesPage() {
           <div>
             <div className="mb-2 flex items-center gap-2 text-primary">
               <ShieldCheck size={22} />
+
               <span className="text-sm font-semibold">
                 Administrator
               </span>
@@ -53,14 +56,20 @@ export default async function AdminLayananPromkesPage() {
 
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div>
-              <p className="text-xs text-text-muted">Nama Admin</p>
+              <p className="text-xs text-text-muted">
+                Email Admin
+              </p>
+
               <p className="mt-1 break-all text-sm font-medium text-text">
-                {admin.role}
+                {admin.email}
               </p>
             </div>
 
             <div>
-              <p className="text-xs text-text-muted">Hak akses</p>
+              <p className="text-xs text-text-muted">
+                Hak akses
+              </p>
+
               <p className="mt-1 text-sm font-medium capitalize text-primary">
                 {admin.role.replace("_", " ")}
               </p>
@@ -75,8 +84,10 @@ export default async function AdminLayananPromkesPage() {
 
           <p className="mt-2 text-sm leading-6 text-text-muted">
             Fondasi autentikasi telah disiapkan. Pada tahap berikutnya,
-            bagian ini akan dikembangkan menjadi pengelolaan data layanan,
-            kategori, status aktif, layanan utama, dan urutan tampilan.
+            bagian ini akan dikembangkan menjadi pengelolaan data tujuh
+            layanan Puskesmas, status aktif, dan urutan tampilan.
+            Pengelolaan pemeriksaan laboratorium akan menjadi bagian
+            dari layanan Cek Kesehatan.
           </p>
         </section>
       </div>

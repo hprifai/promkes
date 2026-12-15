@@ -1,7 +1,5 @@
 
-import "dotenv/config";
-
-import { prisma } from "../src/lib/prisma";
+import { seedPrisma } from "./seed-client";
 
 const services = [
   {
@@ -63,10 +61,10 @@ const services = [
 ];
 
 async function main() {
-  console.log("Memulai proses seeding layanan Puskesmas...\n");
+  console.log("Memulai seeding layanan Puskesmas...\n");
 
   for (const service of services) {
-    await prisma.puskesmasService.upsert({
+    await seedPrisma.puskesmasService.upsert({
       where: {
         slug: service.slug,
       },
@@ -80,13 +78,13 @@ async function main() {
     console.log(`✓ ${service.name}`);
   }
 
-  const total = await prisma.puskesmasService.count({
+  const total = await seedPrisma.puskesmasService.count({
     where: {
       deletedAt: null,
     },
   });
 
-  console.log(`\nSeeding selesai. Total layanan aktif secara data: ${total}`);
+  console.log(`\nSeeding selesai. Total layanan: ${total}`);
 }
 
 main()
@@ -95,5 +93,5 @@ main()
     process.exitCode = 1;
   })
   .finally(async () => {
-    await prisma.$disconnect();
+    await seedPrisma.$disconnect();
   });

@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { ShieldCheck } from "lucide-react";
 
-import { createClient } from "@/lib/supabase/server";
+import { auth } from "@/auth";
+import { prisma } from "@/lib/prisma";
+
 import LoginForm from "./LoginForm";
 
 export const metadata: Metadata = {
@@ -16,24 +18,22 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminLoginPage() {
-  const supabase = await createClient();
+  const session = await auth();
 
-  // Periksa sesi pengguna yang sedang aktif
-  const { data: claimsData, error: claimsError } =
-    await supabase.auth.getClaims();
+  // Periksa sesi pengguna yang sedang aktif.
+  if (session?.user?.id) {
+    const admin = await prisma.adminUser.findUnique({
+      where: {
+        id: session.user.id,
+      },
+      select: {
+        id: true,
+        isActive: true,
+      },
+    });
 
-  const userId = claimsData?.claims?.sub;
-
-  // Jika pengguna sudah login, periksa hak akses admin
-  if (!claimsError && typeof userId === "string") {
-    const { data: admin, error: adminError } = await supabase
-      .from("admin_users")
-      .select("id, is_active")
-      .eq("id", userId)
-      .maybeSingle();
-
-    // Hanya admin aktif yang boleh masuk Dashboard
-    if (!adminError && admin && admin.is_active) {
+    // Hanya admin yang masih aktif boleh masuk Dashboard.
+    if (admin?.isActive) {
       redirect("/admin/layanan-promkes");
     }
   }
