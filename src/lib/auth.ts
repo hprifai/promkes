@@ -9,6 +9,22 @@ import { prisma } from "@/lib/prisma";
 export async function requireDashboardUser() {
   const session = await auth();
 
+  const [totalServices, totalExaminations] = await Promise.all([
+    prisma.puskesmasService.count({
+      where: {
+        isActive: true,
+        deletedAt: null,
+      },
+    }),
+  
+    prisma.laboratoryExamination.count({
+      where: {
+        isActive: true,
+        deletedAt: null,
+      },
+    }),
+  ]);
+
   if (!session?.user?.id) {
     redirect("/admin/login");
   }
