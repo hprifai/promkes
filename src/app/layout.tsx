@@ -2,15 +2,12 @@
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteChrome from "@/components/SiteChrome";
 
 import "./globals.css";
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-
-
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -103,12 +100,7 @@ export default function RootLayout({
       <body
         className={`${plusJakarta.variable} ${inter.variable} font-body antialiased`}
       >
-        <Navbar />
-        <div className="min-h-screen">
-          {children}
-        </div>
-
-        <Footer />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );

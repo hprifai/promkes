@@ -290,6 +290,16 @@
   scrollbar-color: var(--primary-light) var(--surface-muted);
 }
 
+/* Sembunyikan scrollbar Sidebar Dashboard */
+.sidebar-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  display: none;
+}
+
 /* =====================================================
 7. ACCESSIBILITY
 ===================================================== */

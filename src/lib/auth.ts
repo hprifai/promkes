@@ -6,14 +6,14 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 
-export async function requireAdmin() {
+export async function requireDashboardUser() {
   const session = await auth();
 
   if (!session?.user?.id) {
     redirect("/admin/login");
   }
 
-  const admin = await prisma.adminUser.findUnique({
+  const user = await prisma.adminUser.findUnique({
     where: {
       id: session.user.id,
     },
@@ -25,10 +25,33 @@ export async function requireAdmin() {
     },
   });
 
-  // Pastikan akun masih terdaftar, aktif, dan memiliki hak admin.
-  if (!admin || !admin.isActive || admin.role !== "admin") {
+  if (!user || !user.isActive) {
     redirect("/admin/login");
   }
 
-  return admin;
+  if (!["admin", "kepala_puskesmas"].includes(user.role)) {
+    redirect("/admin/login");
+  }
+
+  return user;
+}
+
+export async function requireAdmin() {
+  const user = await requireDashboardUser();
+
+  if (user.role !== "admin") {
+    redirect("/admin/layanan-promkes");
+  }
+
+  return user;
+}
+
+export async function requireReportAccess() {
+  const user = await requireDashboardUser();
+
+  if (!["admin", "kepala_puskesmas"].includes(user.role)) {
+    redirect("/admin/layanan-promkes");
+  }
+
+  return user;
 }
